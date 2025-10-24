@@ -92,7 +92,9 @@ public class RxKeyboard: NSObject, RxKeyboardType {
     let willHide = NotificationCenter.default.rx.notification(keyboardWillHide)
       .map { notification -> CGRect in
         let rectValue = notification.userInfo?[keyboardFrameEndKey] as? NSValue
-        return rectValue?.cgRectValue ?? defaultFrame
+//        return rectValue?.cgRectValue ?? defaultFrame
+        // [2025.10.24] iOS26에서 키보드를 닫을때 inputAccessoryView 높이 만큼 키보드 높이를 전달하여 기본 프레임 (즉, height 0)으로 전달하기 위해 수정
+        return defaultFrame
       }
       .map { frame -> CGRect in
         if frame.origin.y < 0 { // if went to wrong frame
